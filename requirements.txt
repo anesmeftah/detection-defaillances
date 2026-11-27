@@ -1,0 +1,12 @@
+# Versions exactes fixées en Phase 3 (M1)
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+matplotlib
+seaborn
+shap
+streamlit
+joblib
+jupyter
