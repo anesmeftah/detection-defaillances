@@ -1,0 +1,4 @@
+model,recall,precision,f1,pr_auc,roc_auc,tn,fp,fn,tp,train_time_s,predict_time_s,threshold
+"XGBoost | seuil 0,5",0.6471,0.9706,0.7765,0.8267,0.9745,1448,1,18,33,,0.0083,0.5
+XGBoost | seuil F1,0.7451,0.7451,0.7451,0.8267,0.9745,1436,13,13,38,,0.0066,0.24
+XGBoost | seuil rappel 90 %,0.8431,0.4674,0.6014,0.8267,0.9745,1400,49,8,43,,0.0068,0.06
