@@ -1,0 +1,7 @@
+model,family,pr_auc_6_var,pr_auc_9_var,f1_6_var,f1_9_var,detected_6_var,detected_9_var,false_alarms_6_var,false_alarms_9_var,pr_auc_gain
+LogReg (baseline),baseline,0.434,0.479,0.476,0.471,25,24,29,27,0.045
+Arbre,classique,0.754,0.916,0.682,0.879,29,40,5,0,0.162
+KNN,classique,0.546,0.648,0.45,0.6,29,33,49,26,0.102
+SVM,classique,0.765,0.819,0.682,0.697,30,31,7,7,0.054
+RandomForest,ensemble,0.802,0.922,0.745,0.915,35,43,8,0,0.12
+XGBoost,ensemble,0.827,0.874,0.745,0.869,38,43,13,5,0.047
