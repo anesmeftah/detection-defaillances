@@ -1,0 +1,7 @@
+model,family,pr_auc,f1,recall,train_time_s,predict_time_s,interpretability
+LogReg (baseline),baseline,0.4345,0.4762,0.4902,0.081,0.0019,élevée (coefficients)
+Arbre,classique,0.7542,0.6824,0.5686,0.0296,0.0015,très élevée (règles lisibles)
+KNN,classique,0.5458,0.4496,0.5686,0.0116,0.0436,faible (pas de modèle explicite)
+SVM,classique,0.7653,0.6818,0.5882,1.6652,0.03,faible (frontière dans un espace transformé)
+RandomForest,ensemble,0.8019,0.7447,0.6863,2.9706,0.1088,"moyenne (importances, SHAP)"
+XGBoost,ensemble,0.8267,0.7451,0.7451,0.2334,0.0119,"moyenne (importances, SHAP)"

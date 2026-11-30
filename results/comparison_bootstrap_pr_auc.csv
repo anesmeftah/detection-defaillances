@@ -1,0 +1,7 @@
+,pr_auc_test,ic95_bas,ic95_haut
+LogReg (baseline),0.434,0.293,0.569
+Arbre,0.754,0.626,0.86
+KNN,0.546,0.408,0.667
+SVM,0.765,0.643,0.857
+RandomForest,0.802,0.694,0.892
+XGBoost,0.827,0.714,0.911
