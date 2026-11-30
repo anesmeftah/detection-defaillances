@@ -10,16 +10,16 @@
 
 ## État actuel
 
-- **Date de dernière mise à jour :** 27/11
-- **Phase en cours :** Phase 1 — Cadrage & données (25–27/11)
-- **Prochain jalon :** 🔴 **27/11 — livraison par M1 du dataset nettoyé, du split figé et de `src/evaluate.py`**. M2, M3, M4 et M5 en ont besoin pour entraîner leurs modèles.
+- **Date de dernière mise à jour :** 30/11
+- **Phase en cours :** Phase 2 — Modélisation (28/11–01/12)
+- **Prochain jalon :** 01/12 — fin de la modélisation (5 modèles + K-Means + amélioration). Le jalon M1 du 27/11 est livré.
 - **Travail en cours :**
-  - M1 : Phase 1 terminée (dépôt local, EDA, split figé, `src/data.py`, `src/evaluate.py`). Reste : pousser sur GitHub et prévenir l'équipe
+  - M1 : Phase 1 terminée. Phase 2 : variables physiques ajoutées dans `src/data.py` (`add_physical_features`, `FEATURES_WITH_PHYSICS`). Suivant : vérifier les incohérences cible / modes de panne
   - M2 : _à compléter_
   - M3 : _à compléter_
   - M4 : _à compléter_
   - M5 : _à compléter_
-- **Blocages / questions ouvertes :** _aucun pour le moment_
+- **Blocages / questions ouvertes :** env conda `ml` : il manque `imbalanced-learn`, `shap`, `streamlit` (à installer avant M5 / SHAP / démo)
 
 ---
 
@@ -50,7 +50,7 @@ Fichiers : `notebooks/01_eda.ipynb`, `src/data.py`, `src/evaluate.py`, `README.m
 - [ ] Prévenir l'équipe que le pipeline est prêt
 
 ### Phase 2
-- [ ] Variables physiques dans `src/data.py` : `power`, `temp_diff`, `strain`
+- [x] Variables physiques dans `src/data.py` : `power`, `temp_diff`, `strain`
 - [ ] Vérifier les incohérences entre `Machine failure` et les modes de panne
 - [ ] Aider M2 et M3 à brancher le pipeline
 
@@ -210,3 +210,5 @@ Fichiers : `notebooks/06_improvements.ipynb`, `app/streamlit_app.py`
 | 25/11 | Split stratifié 70/15/15, `random_state=42` | Classes déséquilibrées ; partitions identiques pour les 5 modèles |
 | 25/11 | Métrique principale : rappel / F1 / PR-AUC | Seulement ~3,4 % de pannes : l'accuracy est trompeuse |
 | 25/11 | Contribution : ablation des variables physiques | Ces variables correspondent à la façon dont les pannes HDF, PWF et OSF sont définies |
+| 30/11 | Variables physiques calculées dans `load_splits()` (pas stockées dans les CSV) ; choix via `FEATURES` ou `FEATURES_WITH_PHYSICS` | Formule fixe ligne par ligne → pas de fuite, split figé intact, ablation = changer une seule liste |
+| 30/11 | Environnement d'exécution : conda `ml` | Choix de l'équipe |
