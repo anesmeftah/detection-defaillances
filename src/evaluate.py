@@ -17,6 +17,7 @@ Exemple :
 
 import time
 
+import numpy as np
 import pandas as pd
 from sklearn.metrics import (
     average_precision_score,
@@ -85,6 +86,31 @@ def evaluate_model(model, X, y, name="model", train_time=None, threshold=0.5):
         "predict_time_s": predict_time,
         "threshold": threshold if hasattr(model, "predict_proba") else None,
     }
+
+
+def find_best_threshold(model, X_val, y_val):
+    """
+    Cherche le seuil de décision qui maximise le F1 sur la VALIDATION.
+
+    Par défaut un modèle prédit "panne" si la probabilité >= 0.5. Avec des pannes
+    rares, les probabilités sont souvent plus basses : un seuil plus petit
+    permet de détecter plus de pannes.
+
+    On teste les seuils 0.01, 0.02, ..., 0.99 et on garde celui qui donne le
+    meilleur F1. Le seuil est choisi sur la validation, jamais sur le test.
+    """
+    probabilities = model.predict_proba(X_val)[:, 1]
+
+    best_threshold = 0.5
+    best_f1 = 0.0
+    for threshold in np.arange(0.01, 1.00, 0.01):
+        y_pred = (probabilities >= threshold).astype(int)
+        f1 = f1_score(y_val, y_pred, zero_division=0)
+        if f1 > best_f1:
+            best_f1 = f1
+            best_threshold = threshold
+
+    return round(float(best_threshold), 2)
 
 
 def results_table(results):
